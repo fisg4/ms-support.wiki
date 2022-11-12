@@ -2,18 +2,18 @@ El microservicio de **Soporte** es el responsable de gestionar todas las peticio
 
 ## Módulos
 ### Ticket
-#### Attributes
+>#### Attributes
 * user
 * text
 * date
 * status: ('sent', 'ongoing', 'rejected', 'solved')
 * priority: ('low', 'medium', 'high')
-#### CRUD
+>#### CRUD
 * (CREATE) Create ticket
 * (READ) List tickets
 * (UPDATE) Edit ticket
 * (DELETE) Delete ticket
-#### Endpoints
+>#### Endpoints
 * GET /tickets
 * GET /tickets/:id
 * POST /tickets
@@ -23,17 +23,17 @@ El microservicio de **Soporte** es el responsable de gestionar todas las peticio
 ***
 
 ### Reports
-#### Attributes
+>#### Attributes
 * user
 * message
 * date
 * status: ('sent', 'rejected', 'validated')
-#### CRUD
+>#### CRUD
 * (CREATE) Create report
 * (READ) List reports
 * (UPDATE) Edit report
 * (DELETE) Delete report
-#### Endpoints
+>#### Endpoints
 * GET /reports
 * GET /reports/:id
 * POST /reports
