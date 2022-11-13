@@ -26,6 +26,7 @@ El microservicio de **Soporte** es el responsable de gestionar todas las peticio
 >#### Attributes
 * user
 * message
+* text
 * date
 * status: ('sent', 'rejected', 'validated')
 >#### CRUD
