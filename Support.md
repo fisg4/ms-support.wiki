@@ -4,11 +4,15 @@ El microservicio de **Soporte** es el responsable de gestionar todas las peticio
 Endpoint principal: /support/v1/
 ### Ticket
 >#### Attributes
-* user
+* authorId
+* reviewerId
+* songId
+* title
 * text
-* date
-* status: ('sent', 'ongoing', 'rejected', 'solved')
+* status: ('sent', 'rejected', 'validated')
 * priority: ('low', 'medium', 'high')
+* createDate
+* updateDate
 >#### CRUD
 * (CREATE) Create ticket
 * (READ) List tickets
@@ -16,6 +20,7 @@ Endpoint principal: /support/v1/
 * (DELETE) Delete ticket
 >#### Endpoints
 * GET /tickets
+* GET /tickets/user/:id
 * GET /tickets/:id
 * POST /tickets
 * PATCH /tickets/:id
@@ -25,11 +30,14 @@ Endpoint principal: /support/v1/
 
 ### Reports
 >#### Attributes
-* user
-* message
+* authorId
+* reviewerId
+* messageId
+* title
 * text
-* date
-* status: ('sent', 'rejected', 'validated')
+* status: ('sent', 'rejected', 'approved')
+* createDate
+* updateDate
 >#### CRUD
 * (CREATE) Create report
 * (READ) List reports
@@ -37,6 +45,7 @@ Endpoint principal: /support/v1/
 * (DELETE) Delete report
 >#### Endpoints
 * GET /reports
+* GET /reports/user/:id
 * GET /reports/:id
 * POST /reports
 * PATCH /reports/:id
@@ -49,6 +58,8 @@ Endpoint principal: /support/v1/
   * (Messages) DELETE messages 
   * (Users) PATCH users
 
+**Soporte** también se integra con el microservicio de canciones. De forma que cuando un ticket creado directamente desde la vista de una canción es validado, se actualiza la URL del vídeo de la canción.
+  * (Songs) PUT songs
 
 ## Integración con API externa
 **Soporte** está asociada con una API de envío de correos, SendGrid. Esta se emplea para enviar correos electrónicos a los usuarios a los que le han aceptado un _Report_, en el que se le informa sobre la eliminación del mensaje. 
