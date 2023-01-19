@@ -54,12 +54,12 @@ Endpoint principal: /support/v1/
 
 ## Integración con APIs internas
 **Soporte** se conecta directamente con las APIs de mensajería y usuarios. La ocasión en las que se ejecuta la integración es la siguiente:
-* Un _Report_ es aceptado por un técnico como ofensivo, se elimina el mensaje y se actualiza el usuario aumentando el número de mensajes eliminados:
-  * (Messages) DELETE messages 
-  * (Users) PATCH users
+* Un _Report_ es aceptado por un técnico como ofensivo, se banea el mensaje y se obtiene el usuario para enviarle un email a través de Sendgrid:
+  * (Messages) PATCH /message/{id}/report
+  * (Users) GET /users/{id}
 
 **Soporte** también se integra con el microservicio de canciones. De forma que cuando un ticket creado directamente desde la vista de una canción es validado, se actualiza la URL del vídeo de la canción.
-  * (Songs) PUT songs
+  * (Songs) PUT /songs/
 
 ## Integración con API externa
-**Soporte** está asociada con una API de envío de correos, SendGrid. Esta se emplea para enviar correos electrónicos a los usuarios a los que le han aceptado un _Report_, en el que se le informa sobre la eliminación del mensaje. 
+**Soporte** está asociada con una API de envío de correos, SendGrid. Esta se emplea para enviar correos electrónicos a los usuarios a los que le han aceptado un _Report_, en el que se le informa sobre el baneo del mensaje. 
